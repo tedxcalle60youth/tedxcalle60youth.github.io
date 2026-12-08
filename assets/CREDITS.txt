@@ -1,0 +1,16 @@
+Photo credits (not shown on the page)
+- split-como: Pexels video 7140117 "A person sketching designs", Michael Burrows, Pexels License
+- card/panel-proteccion: Pexels video 39341864 "Breezy curtain in sunlit doorway", Luk Sauvage, Pexels License
+- card/panel-comunidad: Pexels video 13929626 "Two young women talking while having coffee", Mizuno K, Pexels License
+- card/panel-voluntariado: Pexels video 13326104 "Two men talking while sitting at an outdoor cafe", Mizuno K, Pexels License
+- laptop, obj-mic, obj-speaker, obj-light, obj-camera, obj-bulb, obj-clicker: 3D renders made in code for this site (three.js), no third-party imagery
+- og-image: Calle 60 photo by Joaquín Martínez Rosado (CC0)
+- card/panel-voluntariado (v6): red ribbon photo from the project's v4 assets (TEDx Website folder)
+- split-como: same Pexels video 7140117 as card-como
+- media/brand-intro.mp4: first 6.3 s of the brand clip "Particles Forming Logo YouTube.mp4" (TEDx Branding), muted
+- contact-hand: Pexels photo 255527 "Close-up of hand over white background", Vera Emilie (Pexels License); background evened and extended
+- card-que-es, qe-side (v9): frame from Pexels video 7231319 "A girl talking while holding a printed circuit board", Kampus Production, Pexels License
+- card-como (v9): frame from Pexels video 8342753 "A female student showing her paper", Pavel Danilyuk, Pexels License
+- card-familias (v9): frame from Pexels video 7579680 "Mother talking her daughter", Pavel Danilyuk, Pexels License
+- familias-wide (v9): frame from Pexels video 9873450 "Mom drawing with daughter", Ron Lach, Pexels License
+- All children shown are licensed stock models, not TEDxCalle 60 Youth participants. No AI imagery.

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Patrocinadores · TEDxCalle 60 Youth</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="https://tedxcalle60youth.github.io/patrocinadores.html">
+<link rel="alternate" hreflang="en" href="https://tedxcalle60youth.github.io/patrocinadores.html?lang=en">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var lang = "es";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "es") { lang = q; }
+      else { var s = localStorage.getItem("tedx-lang"); if (s === "en" || s === "es") { lang = s; } }
+    } catch (e) {}
+    document.documentElement.lang = lang;
+  })();
+  /* Draws the sponsor logos from config.js. Each logo links to the sponsor's site. */
+  window.renderSponsors = function (list) {
+    var ul = document.getElementById("sponsor-list");
+    var empty = document.getElementById("sponsor-empty");
+    if (!ul) return;
+    ul.innerHTML = "";
+    (list || []).forEach(function (s) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+      var img = document.createElement("img");
+      img.src = s.logo; img.alt = s.name; img.loading = "lazy";
+      a.appendChild(img); li.appendChild(a); ul.appendChild(li);
+    });
+    if (empty) empty.hidden = list && list.length > 0;
+  };
+</script>
+<script src="config.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__logo" href="index.html" data-keep-lang><img src="assets/logo-black.svg" width="152" height="60" data-alt-es="TEDxCalle 60 Youth, inicio" data-alt-en="TEDxCalle 60 Youth, home" alt="TEDxCalle 60 Youth, inicio"></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang__btn" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<!-- 8 PATROCINADORES (separate page: TED does not allow sponsors on the home page) -->
+<section id="patrocinadores" class="section" aria-labelledby="patrocinadores-title">
+  <div class="wrap">
+    <h1 id="patrocinadores-title" class="section__title"><span data-l="es">Gracias a quienes lo hacen posible</span><span data-l="en">Thank you to those who make it possible</span></h1>
+    <p class="big"><span data-l="es">Estas empresas y organizaciones cumplieron su compromiso con TEDxCalle 60 Youth.</span><span data-l="en">These companies and organisations have delivered on their commitment to TEDxCalle 60 Youth.</span></p>
+    <ul class="sponsors" id="sponsor-list"></ul>
+    <p id="sponsor-empty" hidden></p>
+    <p style="margin-top:40px"><a class="btn btn--ghost" href="index.html" data-keep-lang>← TEDxCalle 60 Youth</a></p>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__license"><span data-l="es">Este evento TEDx independiente se realiza bajo licencia de TED.</span><span data-l="es" lang="en" class="footer__license-en">This independent TEDx event is operated under license from TED.</span><span data-l="en">This independent TEDx event is operated under license from TED.</span></p>
+    <p class="footer__copy">© 2026 TEDxCalle 60 Youth</p>
+  </div>
+</footer>
+</body>
+</html>
