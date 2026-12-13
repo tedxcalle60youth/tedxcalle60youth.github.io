@@ -490,3 +490,21 @@ html, body { overflow-x: clip; }
 .laptop::after { display: none; }
 .stage { padding-top: 12%; }
 @media (prefers-reduced-motion: reduce) { .fan { animation: none; } }
+
+/* v13: swipe cue for the card row on phones and tablets (Apple-style pager dots) */
+.explore__dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;height:8px}
+.explore__dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:8px;background:rgba(0,0,0,.18);transition:width .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
+.explore__dots button.is-on{width:24px;background:#EB0028}
+@media (min-width:960px){.explore__dots{display:none}}
+@media (prefers-reduced-motion:reduce){.explore__dots button{transition:none}}
+/* v13: on laptops the "what each speaker gets" card spans the full width under text + photo, no empty column */
+@media (min-width:960px){
+  #que-es .cols{grid-template-columns:1.3fr 1fr;grid-template-areas:"prose photo" "gets gets";row-gap:48px}
+  #que-es .prose{grid-area:prose}
+  #que-es .side{display:contents}
+  #que-es .photo--side{grid-area:photo;margin-bottom:0}
+  #que-es .card--line{grid-area:gets;padding:32px 40px}
+  #que-es .gets{grid-template-columns:repeat(3,1fr);gap:32px}
+  #que-es .gets li{grid-template-columns:52px 1fr;align-items:start}
+}
+@media (min-width:960px) and (max-width:1180px){ .menu a{padding:8px 6px;font-size:13px} }

@@ -252,7 +252,33 @@
     update();
   }
 
+  // v13: pager dots under the swipeable card row (phones/tablets), following the card in view
+  function dots() {
+    var row = document.querySelector(".explore__row"), box = document.querySelector(".explore__dots");
+    if (!row || !box) return;
+    var items = row.querySelectorAll("li"), btns = [];
+    for (var i = 0; i < items.length; i++) {
+      var b = document.createElement("button");
+      b.type = "button"; b.tabIndex = -1;
+      (function (n) { b.addEventListener("click", function () { row.scrollTo({ left: items[n].offsetLeft - items[0].offsetLeft, behavior: "smooth" }); }); })(i);
+      box.appendChild(b); btns.push(b);
+    }
+    var raf = 0;
+    function update() {
+      raf = 0;
+      var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      var max = row.scrollWidth - row.clientWidth;
+      var idx = row.scrollLeft >= max - 4 ? items.length - 1 : Math.round(row.scrollLeft / step);
+      idx = Math.max(0, Math.min(items.length - 1, idx));
+      btns.forEach(function (b, j) { b.classList.toggle("is-on", j === idx); });
+    }
+    row.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   function init() {
+    dots();
     sponsorsLink();
     reveal();
     welcome();
