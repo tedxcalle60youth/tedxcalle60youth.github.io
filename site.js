@@ -39,15 +39,64 @@
     });
   }
 
-  /* ---- main button: community until CALL_OPENS, then APPLY_URL (only if it is filled in) ---- */
+  /* ---- Apply buttons (.js-apply): community until CALL_OPENS, then the form in the page's language ---- */
+  function callState() {
+    var t = now().getTime();
+    var opens = Date.parse(C.CALL_OPENS || ""), closes = Date.parse(C.CALL_CLOSES || "");
+    if (!isNaN(closes) && t >= closes) return "closed";
+    if (!!C.APPLY_URL && !isNaN(opens) && t >= opens) return "open";
+    return "before";
+  }
+  function applyHref() {
+    if (callState() !== "open") return C.COMMUNITY_URL || "#comunidad";
+    var lang = root.lang === "en" ? "en" : "es";
+    return C[lang === "en" ? "APPLY_URL_EN" : "APPLY_URL_ES"] || C.APPLY_URL;
+  }
   function mainButton() {
-    var btn = document.getElementById("main-cta");
-    if (!btn) return;
-    var opens = Date.parse(C.CALL_OPENS || "");
-    var open = !!C.APPLY_URL && !isNaN(opens) && now().getTime() >= opens;
-    btn.querySelector(".cta-before").hidden = open;
-    btn.querySelector(".cta-after").hidden = !open;
-    btn.setAttribute("href", open ? C.APPLY_URL : (C.COMMUNITY_URL || "#comunidad"));
+    var st = callState(), href = applyHref();
+    document.querySelectorAll(".js-apply, .js-call-line").forEach(function (el) {
+      el.querySelector(".cta-before").hidden = st !== "before";
+      el.querySelector(".cta-after").hidden = st !== "open";
+      el.querySelector(".cta-closed").hidden = st !== "closed";
+      if (el.classList.contains("js-apply")) el.setAttribute("href", href);
+    });
+    var bar = document.getElementById("apply-bar");
+    if (bar) bar.classList.toggle("is-closed", st === "closed");
+  }
+  function applyClicks() {
+    /* re-pick the link at the moment of the click, so the language shown right now always wins */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest(".js-apply");
+      if (a) a.setAttribute("href", applyHref());
+    }, true);
+  }
+
+  /* ---- phones: Apply bar fixed at the bottom, shown once the hero button has scrolled away,
+         hidden while another Apply button or the contact section is on screen ---- */
+  function applyBar() {
+    var bar = document.getElementById("apply-bar");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    var seen = new Map();
+    var watch = Array.prototype.slice.call(document.querySelectorAll(".js-apply:not(.apply-bar .js-apply), #contacto"));
+    var hero = document.getElementById("main-cta");
+    var heroGone = false;
+    function update() {
+      var other = false;
+      seen.forEach(function (v) { if (v) other = true; });
+      var on = heroGone && !other;
+      bar.classList.toggle("is-on", on);
+      bar.setAttribute("aria-hidden", String(!on));
+      bar.querySelector("a").tabIndex = on ? 0 : -1;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === hero) heroGone = !en.isIntersecting && en.boundingClientRect.top < 0;
+        seen.set(en.target, en.isIntersecting);
+      });
+      update();
+    });
+    watch.forEach(function (el) { io.observe(el); });
+    update();
   }
 
   /* ---- sponsors: link to the sponsors page only when there is at least one ---- */
@@ -287,7 +336,9 @@
       b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
     });
     menu();
+    applyClicks();
     setLang(root.lang === "en" ? "en" : "es", false);
+    applyBar();
     if (typeof window.renderSponsors === "function") window.renderSponsors(C.SPONSORS || []);
   }
 
