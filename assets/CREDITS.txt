@@ -14,4 +14,4 @@ Photo credits (not shown on the page)
 - card-proteccion (v13): Pexels photo 38186906 "Happy family outdoors", Jose Jimenez, Pexels License; cropped
 - familias-wide (v13): frame from Pexels video 7415431 (mother and son at a table with a laptop), Pexels License
 - All children shown are licensed stock models, not TEDxCalle 60 Youth participants. No AI imagery.
-- faq-pregunta (v15): Pexels photo 10393243 (smiling boy), Pexels License; cut out, light warmed, shirt recoloured, logo removed, set in a drawn cut-paper question mark (concept from Reel 4 cover)
+- card-pregunta (v16, "Qué es" card; was faq-pregunta in v15): Pexels photo 10393243 (smiling boy), Pexels License; cut out, light warmed, shirt recoloured, logo removed, set in a drawn cut-paper question mark (concept from Reel 4 cover)
